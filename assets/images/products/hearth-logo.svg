@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Hearth">
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#f0fdf9"/>
+  <path d="M24 11c6 5.5 9 10.2 9 14.6 0 5.5-4 9.4-9 9.4s-9-3.9-9-9.4C15 21.2 18 16.5 24 11z" fill="#0e9384"/>
+  <path d="M24 21.5c2.6 2.4 3.8 4.4 3.8 6.3 0 2.4-1.7 4.2-3.8 4.2s-3.8-1.8-3.8-4.2c0-1.9 1.2-3.9 3.8-6.3z" fill="#f0fdf9"/>
+</svg>

@@ -66,14 +66,14 @@ $$("[data-email-reveal]").forEach((button) => {
   });
 });
 
-/* Contact form: compose a mailto request in the visitor's email app. */
+/* Contact form: silent AJAX submission via Formsubmit (no server of our own).
+   The endpoint is built at runtime so the address never appears in the HTML. */
 const contactForm = $("[data-contact-form]");
 if (contactForm) {
   const success = $("#form-success");
   const successProduct = $("#success-product");
-  const reopen = $("#reopen-email");
   const status = $(".form-status", contactForm);
-  let lastMailto = "";
+  const submit = contactForm.querySelector('button[type="submit"]');
 
   const labels = {};
   $$('input[name="product"]', contactForm).forEach((radio) => {
@@ -98,7 +98,13 @@ if (contactForm) {
     }
   };
 
-  contactForm.addEventListener("submit", (event) => {
+  const showError = () => {
+    if (!status) return;
+    status.textContent =
+      "We couldn't send that just now. Please try again in a moment, or reveal the email address on this page and write to us directly.";
+  };
+
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const honey = contactForm.querySelector('input[name="website"]');
     if (honey && honey.value) return;
@@ -108,33 +114,34 @@ if (contactForm) {
     }
 
     const data = new FormData(contactForm);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const company = String(data.get("company") || "").trim();
     const product = String(data.get("product") || "not-sure");
-    const message = String(data.get("message") || "").trim();
-    const productLabel = labels[product] || "Not sure yet";
-    const subject = `[Demo request] ${productLabel}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Company or household: ${company || "—"}`,
-      `Interested in: ${productLabel}`,
-      "",
-      message || "(No message)",
-    ].join("\n");
+    const payload = {
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      company: String(data.get("company") || "").trim(),
+      product: labels[product] || "Not sure yet",
+      message: String(data.get("message") || "").trim(),
+      _subject: `[Demo request] ${labels[product] || "Not sure yet"}`,
+      _template: "table",
+      _captcha: "false",
+    };
 
-    lastMailto =
-      "mailto:" + contactEmail() + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    window.location.href = lastMailto;
-    showSuccess(productLabel);
+    if (submit) submit.disabled = true;
+    try {
+      const endpoint = "https://formsubmit.co/ajax/" + contactEmail();
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      showSuccess(payload.product);
+    } catch (err) {
+      showError();
+    } finally {
+      if (submit) submit.disabled = false;
+    }
   });
-
-  if (reopen) {
-    reopen.addEventListener("click", () => {
-      if (lastMailto) window.location.href = lastMailto;
-    });
-  }
 }
 
 const year = $("#year");

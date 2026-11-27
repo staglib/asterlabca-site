@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Brickline">
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#eff4ff"/>
+  <g fill="#2563eb">
+    <rect x="11" y="13" width="11" height="7" rx="1.5"/>
+    <rect x="25" y="13" width="12" height="7" rx="1.5"/>
+    <rect x="11" y="23" width="12" height="7" rx="1.5"/>
+    <rect x="26" y="23" width="11" height="7" rx="1.5"/>
+    <rect x="11" y="33" width="11" height="4" rx="1.5"/>
+    <rect x="25" y="33" width="12" height="4" rx="1.5"/>
+  </g>
+</svg>

@@ -1,7 +1,8 @@
 # Asterlab website
 
 Static SaaS marketing site for `asterlab.ca`, presenting three products:
-Real Estate Manager, Corporate Bookkeeping, and Family Budget.
+Brickline (property operations), Ledgerline (corporate bookkeeping), and
+Hearth (family budget).
 
 **Live preview:** <https://staglib.github.io/asterlabca-site/>
 
@@ -34,11 +35,21 @@ so. Do not add real account data to `assets/images/products/`.
 
 ## Contact form
 
-The form composes a `mailto:` request in the visitor's email app. The email
-address is assembled at runtime in `assets/js/site.js` from character codes; it
-does not appear in the HTML. A visitor can reveal it with the "Show email
-address" button. The form is intentionally backend-free for now; a static form
-service can replace the mailto handler later without changing the page design.
+The form submits silently with `fetch` to Formsubmit
+(`https://formsubmit.co/ajax/…`), a free form relay — no account and no server
+of our own. The recipient address is assembled at runtime in
+`assets/js/site.js` from character codes; it does not appear in the HTML. A
+visitor can reveal it with the "Show email address" button, which is also the
+fallback when a submission fails.
+
+**One-time activation:** Formsubmit sends a confirmation email to the recipient
+address on the *first real submission*. The owner must click the activation
+link in that email before later submissions are delivered. Until activation,
+the first submission may fail — the form's error state points at the email
+reveal fallback.
+
+Do not send real test submissions from this workspace; test the success and
+error states with a mocked `fetch`.
 
 ## Deployment
 

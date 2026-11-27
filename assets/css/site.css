@@ -1242,6 +1242,28 @@ p {
   text-transform: uppercase;
 }
 
+.product-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-logo {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.product-brand .product-logo {
+  width: 36px;
+  height: 36px;
+}
+
+.product-eyebrow {
+  gap: 12px;
+}
+
 .product-card h3 {
   margin: 8px 0 10px;
   font-size: 1.35rem;
@@ -1932,4 +1954,32 @@ p {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Product card brand */
+.product-brand-text {
+  min-width: 0;
+}
+
+.product-brand h3 {
+  margin: 0;
+  font-size: 1.28rem;
+  line-height: 1.15;
+}
+
+.product-brand .product-kicker {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.product-outcome {
+  margin: 14px 0 8px;
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
 }
