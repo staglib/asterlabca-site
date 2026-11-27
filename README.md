@@ -3,6 +3,8 @@
 Static SaaS marketing site for `asterlab.ca`, presenting three products:
 Real Estate Manager, Corporate Bookkeeping, and Family Budget.
 
+**Live preview:** <https://staglib.github.io/asterlabca-site/>
+
 ## Preview locally
 
 ```bash
