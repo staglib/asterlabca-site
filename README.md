@@ -27,21 +27,16 @@ Open <http://localhost:8000/>.
 
 ## Contact form
 
-The form submits silently with `fetch` to Formsubmit
-(`https://formsubmit.co/ajax/…`), a free form relay — no account and no server
-of our own. The recipient address is assembled at runtime in
+The form submits silently to Web3Forms (`https://api.web3forms.com/submit`)
+using a public access key tied to the corp mailbox. The key is public and is
+not the email address. The recipient address itself is assembled at runtime in
 `assets/js/site.js` from character codes; it does not appear in the HTML. A
 visitor can reveal it with the "Show email address" button, which is also the
-fallback when a submission fails.
-
-**One-time activation:** Formsubmit sends a confirmation email to the recipient
-address on the *first real submission*. The owner must click the activation
-link in that email before later submissions are delivered. Until activation,
-the first submission may fail — the form's error state points at the email
-reveal fallback.
+fallback when a submission fails. There is no per-submission activation.
 
 Do not send real test submissions from this workspace; test the success and
-error states with a mocked `fetch`.
+error states with a mocked `fetch`. The Web3Forms endpoint has been verified
+with one connectivity test.
 
 ## Deployment
 

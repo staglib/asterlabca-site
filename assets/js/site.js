@@ -66,8 +66,10 @@ $$("[data-email-reveal]").forEach((button) => {
   });
 });
 
-/* Contact form: silent AJAX submission via Formsubmit (no server of our own).
-   The endpoint is built at runtime so the address never appears in the HTML. */
+/* Contact form: silent AJAX submission via Web3Forms (no server of our own).
+   The access key is a public form key; the contact address itself is still
+   assembled at runtime for the reveal link, so it never appears in the HTML. */
+const WEB3FORMS_ACCESS_KEY = "2b2849a9-9fe7-41f3-bede-55fde4d7c37f";
 const contactForm = $("[data-contact-form]");
 if (contactForm) {
   const success = $("#form-success");
@@ -115,27 +117,30 @@ if (contactForm) {
 
     const data = new FormData(contactForm);
     const product = String(data.get("product") || "not-sure");
+    const productLabel = labels[product] || "Not sure yet";
     const payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       company: String(data.get("company") || "").trim(),
-      product: labels[product] || "Not sure yet",
+      product: productLabel,
       message: String(data.get("message") || "").trim(),
-      _subject: `[Demo request] ${labels[product] || "Not sure yet"}`,
-      _template: "table",
-      _captcha: "false",
+      subject: `[Demo request] ${productLabel}`,
+      from_name: "Asterlab website",
     };
 
     if (submit) submit.disabled = true;
     try {
-      const endpoint = "https://formsubmit.co/ajax/" + contactEmail();
-      const response = await fetch(endpoint, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      showSuccess(payload.product);
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || `HTTP ${response.status}`);
+      }
+      showSuccess(productLabel);
     } catch (err) {
       showError();
     } finally {
