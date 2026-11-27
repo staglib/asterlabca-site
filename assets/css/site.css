@@ -1299,7 +1299,19 @@ p {
   height: 7px;
   border: 1px solid var(--ink);
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--card-accent, var(--yellow));
+}
+
+.product-card--brickline {
+  --card-accent: #2563eb;
+}
+
+.product-card--ledgerline {
+  --card-accent: #7a5af8;
+}
+
+.product-card--hearth {
+  --card-accent: #0e9384;
 }
 
 .product-card .read {

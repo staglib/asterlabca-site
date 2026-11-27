@@ -45,7 +45,7 @@ document.addEventListener("keydown", (event) => {
 
 /* Email is assembled at runtime so it never appears in the HTML source. */
 const CONTACT = {
-  user: [105, 110, 102, 111],
+  user: [99, 111, 114, 112],
   domain: [97, 115, 116, 101, 114, 108, 97, 98, 46, 99, 97],
 };
 

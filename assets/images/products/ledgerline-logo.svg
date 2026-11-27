@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Ledgerline">
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="#f4f3ff"/>
-  <g stroke="#7a5af8" stroke-width="3.4" stroke-linecap="round">
-    <line x1="13" y1="16" x2="35" y2="16"/>
-    <line x1="13" y1="24" x2="27" y2="24"/>
-    <line x1="13" y1="32" x2="31" y2="32"/>
-  </g>
-  <circle cx="35" cy="32" r="3.2" fill="#7a5af8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Ledgerline">
+  <rect width="96" height="96" rx="22" fill="#7a5af8"/>
+  <rect x="28" y="48" width="10" height="28" rx="3" fill="#fff"/>
+  <rect x="43" y="30" width="10" height="46" rx="3" fill="#fff"/>
+  <rect x="58" y="40" width="10" height="36" rx="3" fill="#fff"/>
+  <circle cx="63" cy="26" r="4" fill="#fff"/>
 </svg>
